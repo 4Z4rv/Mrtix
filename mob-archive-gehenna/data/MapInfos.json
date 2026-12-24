@@ -1,0 +1,14 @@
+[
+null,
+{"id":1,"expanded":true,"name":"テスト","order":2,"parentId":0,"scrollX":489,"scrollY":321},
+{"id":2,"expanded":true,"name":"メイン画面","order":5,"parentId":8,"scrollX":470,"scrollY":323,"quick":false},
+{"id":3,"expanded":true,"name":"キーボード連打MG","order":10,"parentId":2,"scrollX":481,"scrollY":323,"quick":false},
+{"id":4,"expanded":true,"name":"書類MG","order":9,"parentId":2,"scrollX":470,"scrollY":323,"quick":false},
+{"id":5,"expanded":true,"name":"本棚MG","order":8,"parentId":2,"scrollX":470,"scrollY":323,"quick":false},
+{"id":6,"expanded":true,"name":"カフェ","order":1,"parentId":0,"scrollX":0,"scrollY":0,"quick":false},
+{"id":7,"expanded":true,"name":"導入","order":4,"parentId":8,"scrollX":481,"scrollY":319.5,"quick":false},
+{"id":8,"expanded":true,"name":"タイトル","order":3,"parentId":1,"scrollX":481,"scrollY":272,"quick":false},
+{"id":9,"expanded":true,"name":"イベントマップ","order":11,"parentId":2,"scrollX":0,"scrollY":0,"quick":false},
+{"id":10,"expanded":false,"name":"ショップ","order":7,"parentId":2,"scrollX":0,"scrollY":0,"quick":false},
+{"id":11,"expanded":true,"name":"アイテム画面","order":6,"parentId":2,"scrollX":0,"scrollY":0,"quick":false}
+]

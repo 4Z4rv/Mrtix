@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+
+    <link rel="icon" href="icon/icon.png" type="image/png">
+    <link rel="apple-touch-icon" href="icon/icon.png">
+    <link rel="stylesheet" href="css/game.css">
+
+    <title>モブーアーカイブ　ゲヘナ！[製品版]ver1.1</title>
+
+    <style>
+        #mobile-controls {
+            position: fixed;
+            top: calc(4px + env(safe-area-inset-top, 0px));
+            left: calc(4px + env(safe-area-inset-left, 0px));
+            display: flex;
+            gap: 4px;
+            z-index: 99999;
+            pointer-events: none;
+        }
+
+        .mobile-btn {
+            pointer-events: auto;
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            border: 1px solid rgba(170, 170, 170, 0.6);
+            border-radius: 6px;
+            background: rgba(25, 25, 25, 0.55);
+            color: white;
+            font-size: 14px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .mobile-btn:active {
+            background: rgba(100, 100, 100, 0.8);
+            transform: scale(0.92);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            #mobile-controls {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body style="background-color: black">
+
+    <div id="mobile-controls">
+        <button class="mobile-btn" title="Bắt đầu" onclick="gameKey(' ')">▶</button>
+        <button class="mobile-btn" title="Lưu & Tải" onclick="gameKey('Shift')">💾</button>
+        <button class="mobile-btn" title="Tùy chọn" onclick="gameKey('Escape')">⚙</button>
+    </div>
+
+    <script>
+        function gameKey(key) {
+            const keyCode = {
+                ' ': 32,
+                'Shift': 16,
+                'Escape': 27
+            }[key];
+
+            const code = key === ' ' ? 'Space' : (key === 'Shift' ? 'ShiftLeft' : key);
+
+            document.dispatchEvent(new KeyboardEvent('keydown', {
+                key: key,
+                code: code,
+                keyCode: keyCode,
+                which: keyCode,
+                bubbles: true,
+                cancelable: true
+            }));
+
+            setTimeout(() => {
+                document.dispatchEvent(new KeyboardEvent('keyup', {
+                    key: key,
+                    code: code,
+                    keyCode: keyCode,
+                    which: keyCode,
+                    bubbles: true
+                }));
+            }, 50);
+        }
+    </script>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -25,9 +25,9 @@
 
         .mobile-btn {
             pointer-events: auto;
-            width: 30px;
+            min-width: 30px;
             height: 30px;
-            padding: 0;
+            padding: 0 4px;
             border: 1px solid rgba(170, 170, 170, 0.6);
             border-radius: 6px;
             background: rgba(25, 25, 25, 0.55);
@@ -48,6 +48,13 @@
             transform: scale(0.92);
         }
 
+        /* Nút chuột đang được bật */
+        .mobile-btn.active {
+            background: rgba(255, 170, 0, 0.85);
+            border-color: #fff;
+            color: #000;
+        }
+
         @media (hover: hover) and (pointer: fine) {
             #mobile-controls {
                 display: none;
@@ -62,6 +69,8 @@
         <button class="mobile-btn" title="Bắt đầu" onclick="gameKey(' ')">▶</button>
         <button class="mobile-btn" title="Lưu & Tải" onclick="gameKey('Shift')">💾</button>
         <button class="mobile-btn" title="Tùy chọn" onclick="gameKey('Escape')">⚙</button>
+        <button class="mobile-btn" id="btn-lclick" title="Chuột trái" onclick="setClickMode(0)">🖱L</button>
+        <button class="mobile-btn" id="btn-rclick" title="Chuột phải" onclick="setClickMode(2)">🖱R</button>
     </div>
 
     <script>
@@ -93,6 +102,68 @@
                 }));
             }, 50);
         }
+
+        // ===== Giả lập chuột trái / phải =====
+        let clickMode = null;      // null | 0 (trái) | 2 (phải)
+        let swallowTouch = false;  // chặn phần còn lại của lần chạm đã chuyển thành click
+
+        function setClickMode(button) {
+            clickMode = (clickMode === button) ? null : button;
+            document.getElementById('btn-lclick').classList.toggle('active', clickMode === 0);
+            document.getElementById('btn-rclick').classList.toggle('active', clickMode === 2);
+        }
+
+        function fireMouse(type, button, x, y) {
+            const target = document.elementFromPoint(x, y) || document.body;
+            const buttons = type === 'mouseup' ? 0 : (button === 2 ? 2 : 1);
+            target.dispatchEvent(new MouseEvent(type, {
+                bubbles: true,
+                cancelable: true,
+                view: window,
+                clientX: x,
+                clientY: y,
+                screenX: x,
+                screenY: y,
+                button: button,
+                buttons: buttons
+            }));
+        }
+
+        function mouseClick(button, x, y) {
+            fireMouse('mousemove', button, x, y);
+            fireMouse('mousedown', button, x, y);
+            setTimeout(() => {
+                fireMouse('mouseup', button, x, y);
+                if (button === 2) fireMouse('contextmenu', button, x, y);
+                else fireMouse('click', button, x, y);
+            }, 50);
+        }
+
+        document.addEventListener('touchstart', function (e) {
+            if (clickMode === null) return;
+            if (e.target.closest && e.target.closest('#mobile-controls')) return;
+
+            const t = e.changedTouches[0];
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            swallowTouch = true;
+
+            mouseClick(clickMode, t.clientX, t.clientY);
+
+            // Click xong thì tắt chế độ
+            clickMode = null;
+            document.getElementById('btn-lclick').classList.remove('active');
+            document.getElementById('btn-rclick').classList.remove('active');
+        }, { capture: true, passive: false });
+
+        ['touchmove', 'touchend', 'touchcancel'].forEach(function (name) {
+            document.addEventListener(name, function (e) {
+                if (!swallowTouch) return;
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                if (name !== 'touchmove' && e.touches.length === 0) swallowTouch = false;
+            }, { capture: true, passive: false });
+        });
     </script>
 
     <script src="js/main.js"></script>
